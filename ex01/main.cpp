@@ -7,7 +7,6 @@
 
 int main()
 {
-
     Animal* animals[100];
     Dog a;
     Dog b;
