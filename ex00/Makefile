@@ -1,8 +1,8 @@
 CC = c++
 CFLAGS = -Wall -Wextra -Werror -std=c++98
 NAME = Animal
-SRCS = main.cpp Animal.cpp Dog.cpp Cat.cpp  
-HEADRS = Animal.hpp Cat.hpp Dog.hpp
+SRCS = main.cpp Animal.cpp Dog.cpp Cat.cpp WrongCat.cpp WrongAnimal.cpp
+HEADRS = Animal.hpp Cat.hpp Dog.hpp WrongCat.hpp WrongAnimal.hpp
 OBGS = ${SRCS:.cpp=.o}
 
 all: ${NAME}
