@@ -1,6 +1,8 @@
 # ifndef CURE_HPP
 # define CURE_HPP
 
+# include "ICharacter.hpp"
+# include "AMateria.hpp"
 # include <iostream>
 
 class Cure : public AMateria

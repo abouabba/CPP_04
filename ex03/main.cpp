@@ -1,3 +1,10 @@
+# include "AMateria.hpp"
+# include "Character.hpp"
+# include "Cure.hpp"
+# include "Ice.hpp"
+# include "IMateriaSource.hpp"
+# include "MateriaSource.hpp"
+
 int main()
 {
     IMateriaSource* src = new MateriaSource();
@@ -17,3 +24,11 @@ int main()
     delete src;
     return 0;
 }
+
+
+// why virtual make Sound 🥵
+// why virtual Destractor 🥵
+// why header includes will be error of  expected class name 🥵
+// vtable 🥵
+// abstract 🥵
+// what is intrfaces and why we use them in yhis day 🥵

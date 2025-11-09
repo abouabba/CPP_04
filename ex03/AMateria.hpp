@@ -1,6 +1,8 @@
 # ifndef AMATERIA_HPP
 # define AMATERIA_HPP
 
+# include "ICharacter.hpp"
+# include "AMateria.hpp"
 # include <iostream>
 
 

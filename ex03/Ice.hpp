@@ -1,6 +1,8 @@
 # ifndef ICE_HPP
 # define ICE_HPP
 
+# include "ICharacter.hpp"
+# include "AMateria.hpp"
 # include <iostream>
 
 class Ice : public AMateria
