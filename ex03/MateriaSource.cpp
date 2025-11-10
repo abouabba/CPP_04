@@ -41,7 +41,20 @@ void MateriaSource::learnMateria(AMateria* mate) {
     for (size_t i = 0; i < 4; i++)
     {
         if (!this->tamplate[i])
+        {
             this->tamplate[i] = mate;
+            return ;
+        }
     }
-    
+}
+
+AMateria* MateriaSource::createMateria(std::string const & type) {
+    for (size_t i = 0; i < 4; i++)
+    {
+        if(tamplate[i] && tamplate[i]->getType() == type)
+        {
+            return tamplate[i]->clone();
+        }
+    }
+    return 0;
 }

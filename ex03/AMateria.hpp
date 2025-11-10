@@ -2,9 +2,9 @@
 # define AMATERIA_HPP
 
 # include "ICharacter.hpp"
-# include "AMateria.hpp"
 # include <iostream>
 
+class ICharacter;
 
 class AMateria
 {

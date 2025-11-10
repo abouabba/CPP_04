@@ -14,8 +14,8 @@ class MateriaSource : public IMateriaSource
         MateriaSource();
         MateriaSource(const MateriaSource &other);
         MateriaSource &operator=(const MateriaSource &other);
-        virtual ~MateriaSource() {}
-        virtual void learnMateria(AMateria*);
+        virtual ~MateriaSource();
+        virtual void learnMateria(AMateria* meta);
         virtual AMateria* createMateria(std::string const & type);
 };
 

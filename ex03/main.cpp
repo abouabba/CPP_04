@@ -6,7 +6,7 @@
 # include "MateriaSource.hpp"
 
 int main()
-{
+{   
     IMateriaSource* src = new MateriaSource();
     src->learnMateria(new Ice());
     src->learnMateria(new Cure());
@@ -17,8 +17,10 @@ int main()
     tmp = src->createMateria("cure");
     me->equip(tmp);
     ICharacter* bob = new Character("bob");
+    std::cout << "abouabba" << std::endl;
     me->use(0, *bob);
     me->use(1, *bob);
+
     delete bob;
     delete me;
     delete src;
@@ -31,4 +33,4 @@ int main()
 // why header includes will be error of  expected class name 🥵
 // vtable 🥵
 // abstract 🥵
-// what is intrfaces and why we use them in yhis day 🥵
+// what is intrfaces and why we use them in this day 🥵

@@ -1,20 +1,26 @@
 #include "Cure.hpp"
 
-Cure::Cure() : AMateria("cure") {}
+Cure::Cure() : AMateria("cure") {
+    std::cout << "Cure default constructor called" << std::endl;
+}
 
 Cure::Cure(Cure const & other) : AMateria(other)
 {
+    std::cout << "Cure copy constructor called" << std::endl;
     *this = other;
 }
 
 Cure& Cure::operator=(Cure const & other)
 {
+    std::cout << "Cure assignment operator called" << std::endl;
     if (this != &other)
         AMateria::operator=(other);
     return *this;
 }
 
-Cure::~Cure() {}
+Cure::~Cure() {
+    std::cout << "Cure destructor called" << std::endl;
+}
 
 AMateria* Cure::clone() const
 {

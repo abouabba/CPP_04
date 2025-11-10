@@ -11,7 +11,7 @@ AMateria& AMateria::operator=(AMateria const & other)
 {
     if (this != &other)
         this->type = other.type;
-    return *this
+    return *this;
 }
 
 AMateria::~AMateria() {}

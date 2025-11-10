@@ -16,7 +16,7 @@ Ice& Ice::operator=(Ice const & other)
     std::cout << "Ice assignment operator called" << std::endl;
     if (this != &other)
     {
-        AMateria::operator=(other); // don't copy type manually
+        AMateria::operator=(other);
     }
     return *this;
 }
