@@ -2,6 +2,8 @@
 
 AMateria::AMateria(std::string const & type) : type(type) {}
 
+AMateria::AMateria() {}
+
 AMateria::AMateria(AMateria const & other)
 {
         *this = other;

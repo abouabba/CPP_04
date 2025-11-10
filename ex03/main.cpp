@@ -1,36 +1,56 @@
-# include "AMateria.hpp"
-# include "Character.hpp"
-# include "Cure.hpp"
-# include "Ice.hpp"
-# include "IMateriaSource.hpp"
-# include "MateriaSource.hpp"
+#include "MateriaSource.hpp"
+#include "Character.hpp"
+#include "Ice.hpp"
+#include "Cure.hpp"
+#include "ICharacter.hpp"
+#include "IMateriaSource.hpp"
+#include <iostream>
 
 int main()
-{   
+{
     IMateriaSource* src = new MateriaSource();
-    src->learnMateria(new Ice());
-    src->learnMateria(new Cure());
-    ICharacter* me = new Character("me");
+
+    AMateria* iceMateria = new Ice();
+    AMateria* cureMateria = new Cure();
+
+    src->learnMateria(iceMateria);
+    src->learnMateria(cureMateria);
+
+    delete iceMateria;
+    delete cureMateria;
+
+    ICharacter* alice = new Character("Alice");
+
     AMateria* tmp;
+
     tmp = src->createMateria("ice");
-    me->equip(tmp);
+    alice->equip(tmp);
+    delete tmp;
+    
     tmp = src->createMateria("cure");
-    me->equip(tmp);
+    alice->equip(tmp);
+    delete tmp;
+    
+    tmp = src->createMateria("something else");
+    alice->equip(tmp);
+    delete tmp;
+
+
     ICharacter* bob = new Character("bob");
-    std::cout << "abouabba" << std::endl;
-    me->use(0, *bob);
-    me->use(1, *bob);
+
+    alice->use(0, *bob);
+    alice->use(1, *bob);
+    alice->use(2, *bob); 
+
+    alice->unequip(0);
+    alice->unequip(1);
+
+    alice->use(0, *bob);
+    alice->use(1, *bob);
 
     delete bob;
-    delete me;
+    delete alice;
     delete src;
+
     return 0;
 }
-
-
-// why virtual make Sound 🥵
-// why virtual Destractor 🥵
-// why header includes will be error of  expected class name 🥵
-// vtable 🥵
-// abstract 🥵
-// what is intrfaces and why we use them in this day 🥵

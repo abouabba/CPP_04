@@ -1,30 +1,22 @@
 #include "Ice.hpp"
 
-Ice::Ice() : AMateria("ice")
-{
-    std::cout << "Ice default constructor called" << std::endl;
+Ice::Ice() {
+    this->type = "ice";
 }
 
 Ice::Ice(Ice const & other) : AMateria(other)
 {
-    std::cout << "Ice copy constructor called" << std::endl;
     *this = other;
 }
 
 Ice& Ice::operator=(Ice const & other)
 {
-    std::cout << "Ice assignment operator called" << std::endl;
     if (this != &other)
-    {
-        AMateria::operator=(other);
-    }
+        this->type = other.type;
     return *this;
 }
 
-Ice::~Ice()
-{
-    std::cout << "Ice destructor called" << std::endl;
-}
+Ice::~Ice() {}
 
 AMateria* Ice::clone() const
 {

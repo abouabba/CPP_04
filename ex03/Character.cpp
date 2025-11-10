@@ -62,7 +62,6 @@ void Character::unequip(int idx) {
 void Character::use(int idx, ICharacter& target) {
     if (idx >= 0 && idx < 4 && inventory[idx])
     {
-        std::cout << "1111111"<< std::endl;
         inventory[idx]->use(target);
     }
 }

@@ -8,7 +8,6 @@
 class MateriaSource : public IMateriaSource
 {
     private:
-        int counter;
         AMateria *tamplate[4];
     public:
         MateriaSource();

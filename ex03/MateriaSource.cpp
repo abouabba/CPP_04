@@ -1,6 +1,6 @@
 # include "MateriaSource.hpp"
 
-MateriaSource::MateriaSource() : counter(0) {
+MateriaSource::MateriaSource() {
     for (size_t i = 0; i < 4; i++)
         this->tamplate[i] = NULL;
 }
@@ -12,7 +12,6 @@ MateriaSource::MateriaSource(const MateriaSource &other) {
             this->tamplate[i] = other.tamplate[i];
         this->tamplate[i] = NULL;
     }
-    this->counter = other.counter;
 }
 
 MateriaSource &MateriaSource::operator=(const MateriaSource &other) {
@@ -24,7 +23,6 @@ MateriaSource &MateriaSource::operator=(const MateriaSource &other) {
                 this->tamplate[i] = other.tamplate[i];
             this->tamplate[i] = NULL;
         }
-        this->counter = other.counter;
     }
     return *this;
 }
