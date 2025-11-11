@@ -25,15 +25,12 @@ int main()
 
     tmp1 = src->createMateria("ice");
     alice->equip(tmp1);
-    // delete tmp;
     
     tmp2 = src->createMateria("cure");
     alice->equip(tmp2);
-    // delete tmp;
     
     tmp3 = src->createMateria("something else");
     alice->equip(tmp3);
-    // delete tmp;
 
 
     ICharacter* bob = new Character("bob");
