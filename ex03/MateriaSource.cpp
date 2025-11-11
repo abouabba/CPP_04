@@ -2,7 +2,7 @@
 
 MateriaSource::MateriaSource() {
     for (size_t i = 0; i < 4; i++)
-        this->tamplate[i] = NULL;
+        this->tamplate[i] = NULL;  
 }
 
 MateriaSource::MateriaSource(const MateriaSource &other) {
@@ -40,7 +40,7 @@ void MateriaSource::learnMateria(AMateria* mate) {
     {
         if (!this->tamplate[i])
         {
-            this->tamplate[i] = mate;
+            this->tamplate[i] = mate->clone();
             return ;
         }
     }
