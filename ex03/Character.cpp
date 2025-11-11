@@ -1,10 +1,11 @@
 # include "Character.hpp"
 
-Character::Character(std::string name) : name(name) {
+Character::Character(std::string name) : name(name), counter(0){
     for (size_t i = 0; i < 4; i++)
     {
         inventory[i] = NULL;
     }
+    floor = NULL;
 }
 
 Character::Character(const Character &other) {
@@ -37,7 +38,14 @@ Character &Character::operator=(const Character &other) {
 
 Character::~Character() {
     for (int i = 0; i < 4; i++)
-        delete inventory[i];
+    {
+        if(inventory[i])
+            delete inventory[i];
+    }
+    for (size_t i = 0; counter; i++)
+    {
+            delete floor[counter];
+    }
 }
 
 std::string const & Character::getName() const {
@@ -53,7 +61,14 @@ void Character::equip(AMateria* m) {
             return ;
         }
     }
-
+    for (size_t i = 0; floor; i++)
+    {
+        if (!floor[i])
+        {
+            floor[i] = m;
+            return ;
+        }
+    }
 }
 
 void Character::unequip(int idx) {

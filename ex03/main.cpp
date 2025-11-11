@@ -31,18 +31,19 @@ int main()
     
     tmp3 = src->createMateria("something else");
     alice->equip(tmp3);
-
+    delete tmp3;
+    
 
     ICharacter* bob = new Character("bob");
 
     alice->use(0, *bob);
     alice->use(1, *bob);
     alice->use(2, *bob); 
+    delete tmp1;
+    delete tmp2;
 
     alice->unequip(0);
     alice->unequip(1);
-    delete tmp1;
-    delete tmp2;
 
     alice->use(0, *bob);
     alice->use(1, *bob);

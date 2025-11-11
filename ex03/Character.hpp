@@ -10,6 +10,8 @@ class Character : public ICharacter
     private:
         std::string name;
         AMateria *inventory[4];
+        AMateria **floor;
+        int counter;
     public:
         Character(std::string name);
         Character(const Character &other);
