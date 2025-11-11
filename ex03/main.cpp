@@ -21,17 +21,18 @@ int main()
 
     ICharacter* alice = new Character("Alice");
 
-    AMateria* tmp1, *tmp2, *tmp3;
+    AMateria* tmp;
 
-    tmp1 = src->createMateria("ice");
-    alice->equip(tmp1);
+    tmp = src->createMateria("ice");
+    alice->equip(tmp);
     
-    tmp2 = src->createMateria("cure");
-    alice->equip(tmp2);
+    tmp = src->createMateria("cure");
+    alice->equip(tmp);
     
-    tmp3 = src->createMateria("something else");
-    alice->equip(tmp3);
-    delete tmp3;
+    tmp = src->createMateria("something else");
+    alice->equip(tmp);
+    delete tmp;
+
     
 
     ICharacter* bob = new Character("bob");
@@ -39,8 +40,6 @@ int main()
     alice->use(0, *bob);
     alice->use(1, *bob);
     alice->use(2, *bob); 
-    delete tmp1;
-    delete tmp2;
 
     alice->unequip(0);
     alice->unequip(1);
