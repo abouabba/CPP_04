@@ -9,7 +9,7 @@ MateriaSource::MateriaSource(const MateriaSource &other) {
     for (size_t i = 0; i < 4; i++)
     {
         if (other.tamplate[i])
-            this->tamplate[i] = other.tamplate[i];
+            this->tamplate[i] = other.tamplate[i]->clone();
         this->tamplate[i] = NULL;
     }
 }
@@ -20,7 +20,7 @@ MateriaSource &MateriaSource::operator=(const MateriaSource &other) {
         for (size_t i = 0; i < 4; i++)
         {
             if (other.tamplate[i])
-                this->tamplate[i] = other.tamplate[i];
+                this->tamplate[i] = other.tamplate[i]->clone();
             this->tamplate[i] = NULL;
         }
     }
@@ -40,7 +40,7 @@ void MateriaSource::learnMateria(AMateria* mate) {
     {
         if (!this->tamplate[i])
         {
-            this->tamplate[i] = mate;
+            this->tamplate[i] = mate->clone();
             return ;
         }
     }

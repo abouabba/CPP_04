@@ -24,4 +24,3 @@ void WrongCat::makeSound() const {
 WrongCat::~WrongCat() {
     std::cout << "WrongCat Destractor called" << std::endl;
 }
-

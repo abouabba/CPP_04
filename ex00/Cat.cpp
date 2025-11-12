@@ -24,4 +24,3 @@ void Cat::makeSound() const {
 Cat::~Cat() {
     std::cout << "Cat Destractor called" << std::endl;
 }
-

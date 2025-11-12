@@ -9,24 +9,40 @@
 int main()
 {
     IMateriaSource* src = new MateriaSource();
-    src->learnMateria(new Ice());
-    src->learnMateria(new Cure());
 
-    ICharacter* me = new Character("me");
+    AMateria* iceMateria = new Ice();
+    AMateria* cureMateria = new Cure();
 
-    AMateria* tmp;
-    tmp = src->createMateria("ice");
-    me->equip(tmp);
-    tmp = src->createMateria("cure");
-    me->equip(tmp);
+    src->learnMateria(iceMateria);
+    src->learnMateria(cureMateria);
+
+    delete iceMateria;
+    delete cureMateria;
+
+    ICharacter* alice = new Character("Alice");
+
+    alice->equip(src->createMateria("ice"));
+    
+    alice->equip(src->createMateria("cure"));
+    
+    alice->equip(src->createMateria("something else"));
+
 
     ICharacter* bob = new Character("bob");
 
-    me->use(0, *bob);
-    me->use(1, *bob);
+    alice->use(0, *bob);
+    alice->use(1, *bob);
+    alice->use(2, *bob); 
+
+    alice->unequip(0);
+    alice->unequip(1);
+
+    alice->use(0, *bob);
+    alice->use(1, *bob);
 
     delete bob;
-    delete me;
+    delete alice;
     delete src;
+
     return 0;
 }
