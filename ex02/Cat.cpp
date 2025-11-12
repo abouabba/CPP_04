@@ -6,7 +6,7 @@ Cat::Cat() {
     std::cout << "Cat constractor called" << std::endl;
 }
 
-Cat::Cat(const Cat& other) {
+Cat::Cat(const Cat& other) : Animal(other) {
     this->brain = new Brain(*other.brain);
     this->type = other.type;
     std::cout << "copy contractor called" << std::endl;

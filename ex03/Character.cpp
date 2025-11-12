@@ -1,14 +1,13 @@
 # include "Character.hpp"
 
-Character::Character(std::string name) : name(name), counter(0){
+Character::Character(std::string name) : name(name){
     for (size_t i = 0; i < 4; i++)
     {
         inventory[i] = NULL;
     }
-    floor = NULL;
 }
 
-Character::Character(const Character &other) : name(other.name), counter(0){
+Character::Character(const Character &other) : name(other.name){
     for (size_t i = 0; i < 4; i++)
     {
         if (other.inventory[i])
@@ -18,19 +17,6 @@ Character::Character(const Character &other) : name(other.name), counter(0){
     }
 }
 
-void Character::addToFloor(AMateria* m)
-{
-    AMateria** tmp = new AMateria*[counter + 1];
-    
-    for (int i = 0; i < counter; i++)
-        tmp[i] = floor[i];
-    
-    tmp[counter] = m;
-    counter++;
-
-    delete[] floor;
-    floor = tmp;
-}
 
 Character &Character::operator=(const Character &other) {
     if (this != &other)
@@ -55,12 +41,6 @@ Character::~Character() {
         if(inventory[i])
             delete inventory[i];
     }
-    for (int i = 0; i < counter; i++)
-    {
-        if (floor[i])
-            delete floor[i];
-    }
-    delete[] floor;
 }
 
 std::string const & Character::getName() const {
@@ -76,14 +56,12 @@ void Character::equip(AMateria* m) {
             return ;
         }
     }
-    addToFloor(m);
 }
 
 void Character::unequip(int idx) {
     if (idx < 0 || idx >= 4 || !inventory[idx])
     return ;
 
-    addToFloor(inventory[idx]);
     inventory[idx] = NULL;
 }
 

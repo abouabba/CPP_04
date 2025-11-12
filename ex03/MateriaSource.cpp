@@ -40,7 +40,7 @@ void MateriaSource::learnMateria(AMateria* mate) {
     {
         if (!this->tamplate[i])
         {
-            this->tamplate[i] = mate->clone();
+            this->tamplate[i] = mate;
             return ;
         }
     }

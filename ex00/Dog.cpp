@@ -5,8 +5,8 @@ Dog::Dog() {
     std::cout << "Dog constractor called" << std::endl;
 }
 
-Dog::Dog(const Dog& other) {
-    *this = other;
+Dog::Dog(const Dog& other) : Animal(other) {
+    this->type = other.type;
     std::cout << "copy contractor called" << std::endl;
 }
 
