@@ -11,7 +11,7 @@ WrongCat::WrongCat(const WrongCat& other) : WrongAnimal(other) {
 }
 
 WrongCat& WrongCat::operator=(const WrongCat& other) {
-    std::cout << "copy assighmet operator called" << std::endl;
+    std::cout << "copy assignmet operator called" << std::endl;
     if (this != &other)
         this->type = other.type;
     return *this;

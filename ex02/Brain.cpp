@@ -16,7 +16,7 @@ Brain &Brain::operator=(const Brain &other) {
             ideas[i] = other.ideas[i];
         }
     }
-    std::cout << "copy assighmnt operator called" << std::endl;
+    std::cout << "copy assignmnt operator called" << std::endl;
     return *this;
 }
 

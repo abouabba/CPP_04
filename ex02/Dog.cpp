@@ -13,7 +13,7 @@ Dog::Dog(const Dog& other) : Animal(other) {
 }
 
 Dog& Dog::operator=(const Dog& other) {
-    std::cout << "copy assighmet operator called" << std::endl;
+    std::cout << "copy assignmet operator called" << std::endl;
     if (this != &other)
     {
         *this->brain = *other.brain;
