@@ -4,7 +4,6 @@
 #include "WrongCat.hpp"
 # include "Brain.hpp"
 
-
 int main()
 {
     Animal* animals[100];
@@ -24,10 +23,3 @@ int main()
 
     return 0;
 }
-
-
-// why virtual make Sound 🥵
-// why virtual Destractor 🥵
-// why header includes will be error of  expected class name 🥵
-// vtable 🥵
-// abstract 🥵

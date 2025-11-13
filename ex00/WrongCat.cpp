@@ -5,15 +5,15 @@ WrongCat::WrongCat() {
     std::cout << "WrongCat constractor called" << std::endl;
 }
 
-WrongCat::WrongCat(const WrongCat& other) : WrongAnimal(other) {
+WrongCat::WrongCat(const WrongCat& other) {
     *this = other;
-    std::cout << "copy contractor called" << std::endl;
+    std::cout << "WrongCat copy contractor called" << std::endl;
 }
 
 WrongCat& WrongCat::operator=(const WrongCat& other) {
-    std::cout << "copy assignmet operator called" << std::endl;
+    std::cout << "WrongCat copy assignmet operator called" << std::endl;
     if (this != &other)
-        this->type = other.type;
+        WrongAnimal::operator=(other);
     return *this;
 }
 

@@ -1,18 +1,13 @@
 #include "Ice.hpp"
 
-Ice::Ice() {
-    this->type = "ice";
-}
+Ice::Ice() : AMateria("Ice") {}
 
-Ice::Ice(Ice const & other) : AMateria(other)
-{
-    *this = other;
-}
+Ice::Ice(Ice const & other) : AMateria(other) {}
 
 Ice& Ice::operator=(Ice const & other)
 {
     if (this != &other)
-        this->type = other.type;
+        AMateria::operator=(other);
     return *this;
 }
 
@@ -20,7 +15,7 @@ Ice::~Ice() {}
 
 AMateria* Ice::clone() const
 {
-    return new Ice(*this);
+    return new Ice();
 }
 
 void Ice::use(ICharacter& target)

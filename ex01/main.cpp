@@ -8,10 +8,10 @@
 int main()
 {
     Animal* animals[100];
-    Dog a;
+    Cat a;
     Dog b;
 
-    a = b;
+    a = a;
     a.makeSound();
     for (int i = 0; i < 50; i++)
         animals[i] = new Dog();
@@ -21,12 +21,5 @@ int main()
 
     for (int i = 0; i < 100; i++)
         delete animals[i];
-
     return 0;
 }
-
-
-// why virtual make Sound 🥵
-// why virtual Destractor 🥵
-// why header includes will be error of  expected class name 🥵
-// vtable 🥵

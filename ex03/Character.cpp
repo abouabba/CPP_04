@@ -1,11 +1,10 @@
 # include "Character.hpp"
 
-Character::Character(std::string name) : name(name), floor(NULL) {
+Character::Character(std::string name) : name(name) {
     for (size_t i = 0; i < 4; i++)
     {
         inventory[i] = NULL;
     }
-    floor = NULL;
 }
 
 Character::Character(const Character &other) : name(other.name) {
@@ -41,7 +40,6 @@ Character::~Character() {
         if(inventory[i])
             delete inventory[i];
     }
-    delete floor;
 }
 
 std::string const & Character::getName() const {
@@ -51,38 +49,23 @@ std::string const & Character::getName() const {
 void Character::equip(AMateria* m) {
     for (size_t i = 0; i < 4; i++)
     {
+        if (inventory[i] == m)
+            return ;
+    }
+    for (size_t i = 0; i < 4; i++)
+    {
         if (!inventory[i])
         {
             inventory[i] = m;
             return ;
         }
     }
-
-    if(!floor)
-    {
-        floor = m;
-        return ;
-    }
-	AMateria *last = floor;
-	while (last->getNext() != NULL)
-		last = last->getNext();
-	last->setNext(m);
 }
 
 void Character::unequip(int idx) {
     if (idx < 0 || idx >= 4 || !inventory[idx])
-    return ;
-
-    if(!floor)
-    {
-        floor = inventory[idx];
-        inventory[idx] = NULL;
         return ;
-    }
-    AMateria *last = floor;
-	while (last->getNext() != NULL)
-		last = last->getNext();
-	last->setNext(inventory[idx]);
+
     inventory[idx] = NULL;
 }
 

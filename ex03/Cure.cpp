@@ -2,10 +2,7 @@
 
 Cure::Cure() : AMateria("cure") {}
 
-Cure::Cure(Cure const & other) : AMateria(other)
-{
-    *this = other;
-}
+Cure::Cure(Cure const & other) : AMateria(other) {}
 
 Cure& Cure::operator=(Cure const & other)
 {
@@ -18,7 +15,7 @@ Cure::~Cure() {}
 
 AMateria* Cure::clone() const
 {
-    return new Cure(*this);
+    return new Cure();
 }
 
 void Cure::use(ICharacter& target)

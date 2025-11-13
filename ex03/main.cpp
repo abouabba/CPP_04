@@ -19,29 +19,39 @@ int main()
     delete iceMateria;
     delete cureMateria;
 
-    ICharacter* alice = new Character("Alice");
+    ICharacter* abouabba = new Character("abouabba");
 
-    alice->equip(src->createMateria("ice"));
+    AMateria* tmp;
+    AMateria* tmp1;
+    AMateria* tmp2;
+
+    tmp = src->createMateria("ice");
+    abouabba->equip(tmp);
     
-    alice->equip(src->createMateria("cure"));
+    tmp1 = src->createMateria("cure");
+    abouabba->equip(tmp1);
     
-    alice->equip(src->createMateria("something else"));
-
-
+    tmp2 = src->createMateria("something else");
+    abouabba->equip(tmp2);
+    delete tmp2;
+    
     ICharacter* bob = new Character("bob");
+    
+    abouabba->use(0, *bob);
+    abouabba->use(1, *bob);
+    abouabba->use(2, *bob); 
+    
+    delete tmp;
+    delete tmp1;
+    
+    abouabba->unequip(0);
+    abouabba->unequip(1);
 
-    alice->use(0, *bob);
-    alice->use(1, *bob);
-    alice->use(2, *bob); 
-
-    alice->unequip(0);
-    alice->unequip(1);
-
-    alice->use(0, *bob);
-    alice->use(1, *bob);
+    abouabba->use(0, *bob);
+    abouabba->use(1, *bob);
 
     delete bob;
-    delete alice;
+    delete abouabba;
     delete src;
 
     return 0;

@@ -16,6 +16,7 @@ int main()
 
     i->makeSound(); //will output the cat sound!
     j->makeSound();
+    std::cout << "gg\n";
     x->makeSound();
     meta->makeSound();
 
@@ -26,7 +27,3 @@ int main()
 
     return 0;
 }
-
-// why virtual make Sound 🥵
-// why virtual Destractor 🥵
-// why header includes will be error of  expected class name 🥵

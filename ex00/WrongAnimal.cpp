@@ -7,7 +7,7 @@ WrongAnimal::WrongAnimal() {
 
 WrongAnimal::WrongAnimal(const WrongAnimal& other) {
     *this = other;
-    std::cout << "copy constractor called" << std::endl;
+    std::cout << " copy constractor called" << std::endl;
 }
 
 WrongAnimal& WrongAnimal::operator=(const WrongAnimal& other) {

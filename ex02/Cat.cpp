@@ -8,16 +8,14 @@ Cat::Cat() {
 
 Cat::Cat(const Cat& other) : Animal(other) {
     this->brain = new Brain(*other.brain);
-    this->type = other.type;
-    std::cout << "copy contractor called" << std::endl;
+    std::cout << "Cat copy constructor called" << std::endl;
 }
 
 Cat& Cat::operator=(const Cat& other) {
-    std::cout << "copy assignmet operator called" << std::endl;
-    if (this != &other)
-    {
+    std::cout << "Cat copy assignment operator called" << std::endl;
+    if (this != &other) {
+        Animal::operator=(other);
         *this->brain = *other.brain;
-        this->type = other.type;
     }
     return *this;
 }

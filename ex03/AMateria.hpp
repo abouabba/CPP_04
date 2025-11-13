@@ -10,7 +10,6 @@ class AMateria
 {
     protected:
         std::string type;
-        AMateria *next;
     public:
         AMateria();
         AMateria(std::string const & type);
@@ -20,8 +19,6 @@ class AMateria
         std::string const & getType() const; //Returns the materia type
         virtual AMateria* clone() const = 0;
         virtual void use(ICharacter& target);
-        AMateria *getNext();
-        void setNext(AMateria *m);
 };
 
 # endif 

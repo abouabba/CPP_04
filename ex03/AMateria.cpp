@@ -1,10 +1,10 @@
 # include "AMateria.hpp"
 
-AMateria::AMateria(std::string const & type) : type(type), next(NULL) {}
+AMateria::AMateria(std::string const & type) : type(type) {}
 
-AMateria::AMateria() : next(NULL) {}
+AMateria::AMateria() {}
 
-AMateria::AMateria(AMateria const & other) : next(NULL)
+AMateria::AMateria(AMateria const & other)
 {
         this->type = other.type;
 }
@@ -12,30 +12,15 @@ AMateria::AMateria(AMateria const & other) : next(NULL)
 AMateria& AMateria::operator=(AMateria const & other)
 {
     if (this != &other)
-    {
-        delete next;
-        this->next = NULL;
         this->type = other.type;
-    }
     return *this;
 }
 
-AMateria::~AMateria() {
-    if (next)
-        delete next;
-}
+AMateria::~AMateria() {}
 
 std::string const & AMateria::getType() const
 {
     return this->type;
-}
-
-AMateria *AMateria::getNext() {
-    return next;
-}
-
-void AMateria::setNext(AMateria *m) {
-    next = m;
 }
 
 void AMateria::use(ICharacter& target)
